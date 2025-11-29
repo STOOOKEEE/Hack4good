@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background-color: #000; /* Noir - correspond au fond Dither */
+  overflow-x: hidden;
+}
+
+html {
+  overscroll-behavior: none; /* Empêche le bounce/overscroll sur mobile et desktop */
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* XRPL Wallet Connector - Ensure modal appears on top */
+#global-wallet-connector {
+  --xc-modal-z-index: 199999 !important;
+}
+
+#global-wallet-connector::part(overlay),
+#global-wallet-connector::part(backdrop) {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 199998 !important;
+  background: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+#global-wallet-connector::part(modal),
+#global-wallet-connector::part(dialog) {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 199999 !important;
+  max-width: 400px !important;
+  width: 90vw !important;
+  border-radius: 16px !important;
+}
+
+/* Generic xrpl-wallet-connector styles */
+xrpl-wallet-connector {
+  --xc-modal-z-index: 199999;
+}
+
+@layer base {
+  body {
+    @apply text-slate-50;
+    background: transparent;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-medium py-2 px-4 rounded-lg transition-all shadow-lg shadow-blue-500/25;
+  }
+
+  .btn-secondary {
+    @apply bg-slate-700/80 hover:bg-slate-600/80 text-slate-50 font-medium py-2 px-4 rounded-lg transition-colors border border-slate-600/50;
+  }
+
+  .card {
+    @apply bg-slate-900/70 backdrop-blur-sm rounded-xl shadow-xl p-6 border border-slate-700/50;
+  }
+
+  .input {
+    @apply w-full px-4 py-2 bg-slate-800/80 border border-slate-600/50 rounded-lg text-slate-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-slate-300 mb-2;
+  }
+}
